@@ -1,0 +1,24 @@
+📊 Top Global Assets — 2026-11-30
+Source: Yahoo Finance (market cap)
+
+🏆 Top 10:
+1) Apple Inc. (AAPL) — $5.16T
+2) NVIDIA Corporation (NVDA) — $3.64T
+3) Microsoft Corporation (MSFT) — $3.63T
+4) Alphabet Inc. (GOOGL) — $3.60T
+5) Amazon.com, Inc. (AMZN) — $2.78T
+6) Tesla, Inc. (TSLA) — $1.64T
+7) Meta Platforms, Inc. (META) — $1.62T
+8) Broadcom Inc. (AVGO) — $1.56T
+9) Eli Lilly and Company (LLY) — $1.25T
+10) Berkshire Hathaway Inc. (BRK-B) — $1.22T
+
+📝 Summary:
+As of November 30, 2026, the 46 tracked assets had a combined reported market capitalization of $39.26 trillion, up approximately $0.15 trillion, or 0.4%, from November 23. The asset count was unchanged, with no recorded entries or exits.
+
+Apple remained first at $5.16 trillion, followed by NVIDIA at $3.64 trillion and Microsoft at $3.63 trillion. Alphabet and Amazon completed the top five. Eli Lilly rose two places to ninth, while Bitcoin fell two places to 11th.
+
+💡 Insight:
+Technology-sector equities occupied three of the top five positions: Apple, NVIDIA and Microsoft. NVIDIA, Broadcom and AMD represented semiconductors in the top 20, while Alphabet and Meta were classified as Communication Services.
+
+⚠️ Not financial advice. For informational purposes only.
