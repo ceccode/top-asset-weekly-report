@@ -1,3 +1,22 @@
+## Report 2026-12-07
+
+### Executive Summary
+As of December 7, 2026, the 46 tracked assets had a combined reported market capitalization of **$37.74 trillion**, approximately $1.52 trillion, or 3.9%, below the November 30 total. The asset count was unchanged, with no recorded entries or exits.
+
+Apple remained first at $5.06 trillion. Alphabet rose two places to second at $3.54 trillion, followed by Microsoft at $3.39 trillion, NVIDIA at $3.13 trillion and Amazon at $2.75 trillion.
+
+### Strategic Reflection
+Technology-sector equities occupied three of the top five positions: Apple, Microsoft and NVIDIA. NVIDIA, Broadcom and AMD represented semiconductors in the top 20, while Alphabet and Meta were classified as Communication Services.
+
+Alphabet rose in rank despite a 1.57% decline in capitalization. NVIDIA fell two places to fourth as its capitalization declined 13.89%. Tesla also fell two places, to eighth, with a 10.85% decline. Cisco rose three places to 21st as its capitalization increased 12.48%.
+
+### Implications
+The top five accounted for **47.34%** of the reported aggregate, down approximately 0.56 percentage points from November 30. The top ten represented **66.13%**, down approximately 0.33 points. Both concentration measures declined for a second consecutive week, this time alongside a decline in the aggregate.
+
+The rank changes illustrate the importance of relative capitalization movements: Broadcom rose one place to seventh despite a 5.57% decline. Bitcoin fell from 11th to 12th, with its reported capitalization declining from $1.17 trillion to $957.36 billion. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
+
+---
+
 ## Report 2026-11-30
 
 ### Executive Summary
@@ -52,22 +71,3 @@ Microsoft’s capitalization declined 3.59% as it moved ahead of NVIDIA, whose c
 The top five accounted for **47.88%** of the reported aggregate, down approximately 0.85 percentage points from November 9. The top ten represented **66.07%**, down approximately 0.81 points. Both measures declined, following a divergence in the previous week.
 
 Rank changes reflect relative movements as well as individual capitalization changes: Microsoft rose despite its decline, while Chevron fell one place to 22nd despite a 2.58% increase. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
-
----
-
-## Report 2026-11-09
-
-### Executive Summary
-As of November 9, 2026, the 46 tracked assets had a combined reported market capitalization of **$40.85 trillion**, down approximately $0.37 trillion, or 0.9%, from November 2. The asset count was unchanged, with no recorded entries or exits.
-
-Apple rose to first at $5.09 trillion, while NVIDIA fell to second at $4.29 trillion. Microsoft, Alphabet and Amazon rounded out the top five. Bitcoin rose one place to eighth at $1.50 trillion.
-
-### Strategic Reflection
-Technology-sector equities occupied three of the top five positions: Apple, NVIDIA and Microsoft. NVIDIA, Broadcom and AMD represented semiconductors in the top 20. Alphabet and Meta were classified as Communication Services.
-
-NVIDIA’s market capitalization declined 14.22%, while Apple’s increased 2.77%. Tesla fell three places to ninth as its capitalization declined 8.10%; Meta rose two places to sixth with a 4.98% increase.
-
-### Implications
-The top five accounted for **48.73%** of the reported aggregate, up approximately 0.10 percentage points from November 2. The top ten represented **66.88%**, down approximately 0.13 points. The measures diverged after three consecutive weeks of declines in both.
-
-Rank changes reflect relative movements as well as individual capitalization changes: Bitcoin rose one place despite a 3.30% decline. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.

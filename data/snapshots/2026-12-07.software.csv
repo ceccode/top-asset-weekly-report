@@ -1,0 +1,26 @@
+rank,ticker,name,quote_type,currency,market_cap,price,sector,industry
+1,PLTR,Palantir Technologies Inc.,EQUITY,USD,425300393984,176.51,Technology,Software - Infrastructure
+2,PANW,"Palo Alto Networks, Inc.",EQUITY,USD,371871973376,452.95,Technology,Software - Infrastructure
+3,ORCL,Oracle Corporation,EQUITY,USD,292176003072,93.715,Technology,Software - Infrastructure
+4,CRWD,"CrowdStrike Holdings, Inc.",EQUITY,USD,252202434560,244.715,Technology,Software - Infrastructure
+5,SAP,SAP SE,EQUITY,USD,236923518976,205.27,Technology,Software - Application
+6,SHOP,Shopify Inc.,EQUITY,USD,190038589440,147.715,Technology,Software - Application
+7,CRM,"Salesforce, Inc.",EQUITY,USD,143431237632,180.19,Technology,Software - Application
+8,NET,"Cloudflare, Inc.",EQUITY,USD,129456660480,361.215,Technology,Software - Infrastructure
+9,SNOW,Snowflake Inc.,EQUITY,USD,100890083328,283.24,Technology,Software - Application
+10,NOW,"ServiceNow, Inc.",EQUITY,USD,86406586368,83.25,Technology,Software - Application
+11,ADBE,Adobe Inc.,EQUITY,USD,83923197952,215.63,Technology,Software - Application
+12,INTU,Intuit Inc.,EQUITY,USD,72447492096,274.975,Technology,Software - Application
+13,DDOG,"Datadog, Inc.",EQUITY,USD,63207723008,175.07,Technology,Software - Application
+14,VEEV,Veeva Systems Inc.,EQUITY,USD,45125615616,278.71,Healthcare,Health Information Services
+15,ZS,"Zscaler, Inc.",EQUITY,USD,44728352768,272.52,Technology,Software - Infrastructure
+16,WDAY,"Workday, Inc.",EQUITY,USD,40807481344,171.46,Technology,Software - Application
+17,OKTA,"Okta, Inc.",EQUITY,USD,36116221952,206.42,Technology,Software - Infrastructure
+18,TEAM,Atlassian Corporation,EQUITY,USD,33658892288,133.645,Technology,Software - Application
+19,ZM,"Zoom Communications, Inc.",EQUITY,USD,25738526720,88.88,Technology,Software - Application
+20,MDB,"MongoDB, Inc.",EQUITY,USD,20698046464,257.09,Technology,Software - Infrastructure
+21,DOCU,"DocuSign, Inc.",EQUITY,USD,16518437888,88.38,Technology,Software - Application
+22,HUBS,"HubSpot, Inc.",EQUITY,USD,9066977280,185.66,Technology,Software - Application
+23,GTLB,GitLab Inc.,EQUITY,USD,8974380032,53.965,Technology,Software - Infrastructure
+24,ESTC,Elastic N.V.,EQUITY,USD,8367157248,79.16,Technology,Software - Application
+25,PATH,"UiPath, Inc.",EQUITY,USD,5347054592,10.26,Technology,Software - Infrastructure
