@@ -1,3 +1,22 @@
+## Report 2026-12-15
+
+### Executive Summary
+As of December 15, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.674 trillion**, approximately $68.7 billion, or 2.5%, below the December 7 report’s rounded figure. No entries or exits were recorded.
+
+Palantir remained first at $423.8 billion, followed by Palo Alto Networks at $353.1 billion and Oracle at $307.4 billion. The top five represented **57.8%** of the total, up from 57.5%; the top ten accounted for **81.5%**, up from 81.2%.
+
+### Strategic Reflection
+Palantir and Palo Alto Networks together represented approximately **29.1%** of the dataset’s value, unchanged at one decimal place. Palantir’s lead over Palo Alto Networks widened to approximately $70.7 billion from $53.4 billion, based on the prior report’s rounded figures.
+
+The top five’s combined capitalization declined to **$1.545 trillion** from $1.578 trillion. Companies ranked sixth through tenth represented **23.7%** of the total, unchanged at one decimal place.
+
+### Implications
+Based on the prior report’s rounded figures, the top five lost approximately $33.1 billion in combined value, while the remaining companies lost approximately $35.6 billion. The increase in top-five concentration reflects a smaller proportional decline among the leading group.
+
+Shopify’s capitalization rose 11.2% while it remained sixth; Cloudflare’s fell 13.8% while it remained eighth. Elastic rose one place to 23rd despite a 3.4% decline, while GitLab fell one place to 24th with a 12.1% decline. Five companies outside the displayed top 20 are included in the aggregate figures, although their individual capitalizations are not shown.
+
+---
+
 ## Report 2026-12-07
 
 ### Executive Summary
@@ -52,22 +71,3 @@ The top five’s combined capitalization declined to **$1.470 trillion** from $1
 Based on the prior report’s rounded figures, the top five lost approximately $56 billion in combined value, while the remaining companies lost approximately $104 billion. The increase in top-five concentration reflects the larger proportional decline outside that group.
 
 Zscaler rose two places to 16th as its capitalization increased 18.1%, while Atlassian fell two places to 18th with a 5.8% decline. Snowflake rose to ninth despite a 3.8% decline, illustrating that rankings reflect relative changes. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
-
----
-
-## Report 2026-11-16
-
-### Executive Summary
-As of November 16, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.765 trillion**, approximately $29 billion, or 1.1%, below the prior report’s rounded $2.794 trillion. No entries or exits were recorded.
-
-Palantir remained first at $394.4 billion, followed by Oracle at $376.4 billion and SAP at $271.4 billion. The top five represented **55.2%** of the total, down from 55.6%, while the top ten accounted for **79.9%**, down from 80.3%.
-
-### Strategic Reflection
-Palantir and Oracle together represented approximately **27.9%** of the dataset’s value, unchanged at one decimal place. Palantir’s lead over Oracle narrowed to approximately $18.1 billion from $36.5 billion, based on the prior report’s rounded figures.
-
-The top five’s combined capitalization declined to **$1.526 trillion** from $1.553 trillion. Companies ranked sixth through tenth represented **24.7%** of the total, unchanged at one decimal place.
-
-### Implications
-Based on the prior report’s rounded figures, the top five lost approximately $27 billion in combined value, while the remaining companies lost approximately $2 billion. The decline in concentration reflects the larger aggregate decrease among the top five.
-
-Cloudflare rose one place to eighth despite a 0.9% capitalization decline, while ServiceNow fell to ninth with a 3.0% decline. Okta rose to 17th despite a 1.1% decline, while Zscaler fell to 18th with a 5.3% decline. HubSpot’s capitalization rose 10.0% as it retained 22nd place. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
