@@ -1,3 +1,22 @@
+## Report 2026-12-21
+
+### Executive Summary
+As of December 21, 2026, the 46 tracked assets had a combined reported market capitalization of **$38.68 trillion**, approximately $2.12 trillion, or 5.8%, above the December 15 total. The asset count was unchanged, with no recorded entries or exits.
+
+Apple remained first at $4.94 trillion, followed by Alphabet at $3.58 trillion, Microsoft at $3.45 trillion, NVIDIA at $3.39 trillion and Amazon at $2.89 trillion. The top-five order was unchanged.
+
+### Strategic Reflection
+Technology-sector equities occupied three of the top five positions: Apple, Microsoft and NVIDIA. Semiconductor companies NVIDIA, Broadcom and AMD remained in the top 20. Broadcom rose one place to sixth as its capitalization increased 12.87%, while AMD rose two places to 13th with a 21.20% increase.
+
+Outside the top 20, Oracle rose two places to 25th as its capitalization increased 23.95%, and Texas Instruments rose two places to 30th with a 12.53% increase. Bitcoin remained 12th at $907.44 billion, down from $911.77 billion in the previous report.
+
+### Implications
+The top five accounted for **47.19%** of the reported aggregate, up approximately 0.69 percentage points from December 15 and reversing three consecutive declines. The top ten represented **67.05%**, up approximately 0.89 points.
+
+Rank changes reflected relative capitalization movements: Meta fell one place to seventh despite a 10.63% increase, while Visa fell two places to 15th despite a 0.71% increase. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
+
+---
+
 ## Report 2026-12-15
 
 ### Executive Summary
@@ -52,22 +71,3 @@ Eli Lilly’s capitalization increased 2.93% as it entered the top ten. Bitcoin�
 The top five accounted for **47.90%** of the reported aggregate, down approximately 0.81 percentage points from November 23. The top ten represented **66.46%**, down approximately 0.18 points. Both concentration measures declined as the aggregate increased, reversing the previous week’s pattern.
 
 Rank changes reflect relative movements as well as individual capitalization changes: Johnson & Johnson fell one place to 17th despite a 0.83% increase. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
-
----
-
-## Report 2026-11-23
-
-### Executive Summary
-As of November 23, 2026, the 46 tracked assets had a combined reported market capitalization of **$39.11 trillion**, approximately $1.07 trillion, or 2.7%, below the November 16 total. The asset count was unchanged, with no recorded entries or exits.
-
-Apple remained first at $5.08 trillion. NVIDIA rose to second at $3.99 trillion, while Microsoft fell to third at $3.69 trillion. Alphabet and Amazon completed the top five. Bitcoin remained ninth at $1.24 trillion.
-
-### Strategic Reflection
-Technology-sector equities occupied three of the top five positions: Apple, NVIDIA and Microsoft. NVIDIA, Broadcom and AMD represented semiconductors in the top 20, while Alphabet and Meta were classified as Communication Services.
-
-NVIDIA’s capitalization rose 3.89% as it moved ahead of Microsoft, whose capitalization fell 5.12%. Tesla rose two places to sixth with a 1.86% increase, narrowly ahead of Meta. UnitedHealth fell three places to 29th as its capitalization declined 18.49%.
-
-### Implications
-The top five accounted for **48.71%** of the reported aggregate, up approximately 0.83 percentage points from November 16. The top ten represented **66.64%**, up approximately 0.57 points. Both concentration measures rose as the aggregate declined, reversing their decreases in the prior week.
-
-Rank changes reflect relative movements as well as individual capitalization changes: Home Depot rose two places to 26th despite a 0.13% decline. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.

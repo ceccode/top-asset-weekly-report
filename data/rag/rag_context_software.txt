@@ -1,3 +1,22 @@
+## Report 2026-12-21
+
+### Executive Summary
+As of December 21, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.961 trillion**, approximately $287 billion, or 10.7%, above the December 15 report’s rounded figure. No entries or exits were recorded.
+
+Palantir remained first at $494.7 billion, followed by Palo Alto Networks at $398.2 billion and Oracle at $381.0 billion. The top five represented **59.8%** of the total, up from 57.8%; the top ten accounted for **82.4%**, up from 81.5%.
+
+### Strategic Reflection
+Palantir and Palo Alto Networks together represented approximately **30.2%** of the dataset’s value, compared with 29.1% in the prior report. Palantir’s lead over Palo Alto Networks widened to approximately $96.5 billion from $70.7 billion.
+
+The top five’s combined capitalization rose to **$1.770 trillion** from the prior report’s rounded $1.545 trillion. Companies ranked sixth through tenth represented **22.6%** of the total, down from 23.7%.
+
+### Implications
+Based on the prior report’s rounded figures, the top five gained approximately $225 billion in combined value, while the remaining companies gained approximately $62 billion. The increase in top-five concentration reflects a larger proportional gain among the leading group.
+
+Cloudflare rose one place to seventh as its capitalization increased 25.2%, while Salesforce fell one place to eighth with a 4.5% decline. Datadog rose to 12th with a 16.1% gain, while Intuit fell to 13th despite a 1.1% increase. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
+
+---
+
 ## Report 2026-12-15
 
 ### Executive Summary
@@ -52,22 +71,3 @@ The top five’s combined capitalization increased to **$1.573 trillion** from $
 Based on the prior report’s rounded figures, the top five gained approximately $103 billion in combined value, while the remaining companies gained approximately $42 billion. The rise in top-five concentration reflects a larger proportional increase among the leading group.
 
 CrowdStrike rose one place as its capitalization increased 15.2%, while SAP fell one place despite a 2.0% increase. Zscaler rose to 15th with a 16.4% gain, and Workday fell to 16th with a 0.6% decline. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
-
----
-
-## Report 2026-11-23
-
-### Executive Summary
-As of November 23, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.605 trillion**, approximately $160 billion, or 5.8%, below the previous report’s rounded $2.765 trillion. No entries or exits were recorded.
-
-Palantir remained first at $381.1 billion, followed by Oracle at $353.3 billion. Palo Alto Networks rose to third at $290.9 billion, while SAP fell to fourth at $235.1 billion. The top five represented **56.4%** of the total, up from 55.2%; the top ten accounted for **80.3%**, up from 79.9%.
-
-### Strategic Reflection
-Palantir and Oracle together represented approximately **28.2%** of the dataset’s value, compared with 27.9% in the previous report. Palantir’s lead over Oracle widened to approximately $27.8 billion from $18.1 billion, based on the prior report’s rounded figures.
-
-The top five’s combined capitalization declined to **$1.470 trillion** from $1.526 trillion. Companies ranked sixth through tenth represented **23.9%** of the total, down from 24.7%.
-
-### Implications
-Based on the prior report’s rounded figures, the top five lost approximately $56 billion in combined value, while the remaining companies lost approximately $104 billion. The increase in top-five concentration reflects the larger proportional decline outside that group.
-
-Zscaler rose two places to 16th as its capitalization increased 18.1%, while Atlassian fell two places to 18th with a 5.8% decline. Snowflake rose to ninth despite a 3.8% decline, illustrating that rankings reflect relative changes. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
