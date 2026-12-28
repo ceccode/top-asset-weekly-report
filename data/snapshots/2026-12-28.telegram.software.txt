@@ -1,0 +1,24 @@
+📊 Top Software Companies — 2026-12-28
+Source: Yahoo Finance (market cap)
+
+🏆 Top 10:
+1) Palantir Technologies Inc (PLTR) — $496.62B
+2) Palo Alto Networks, Inc. (PANW) — $409.87B
+3) Oracle Corporation (ORCL) — $365.51B
+4) CrowdStrike Holdings, Inc (CRWD) — $264.95B
+5) SAP SE (SAP) — $236.07B
+6) Shopify Inc. (SHOP) — $223.74B
+7) Cloudflare, Inc. (NET) — $140.15B
+8) Salesforce, Inc. (CRM) — $123.36B
+9) Snowflake Inc. (SNOW) — $106.91B
+10) ServiceNow, Inc. (NOW) — $82.67B
+
+📝 Summary:
+As of December 28, 2026, the 25 companies in the dataset had a combined market capitalization of $2.971 trillion, approximately $9.9 billion, or 0.3%, above the December 21 report’s rounded figure. No entries or exits were recorded.
+
+Palantir remained first at $496.6 billion, followed by Palo Alto Networks at $409.9 billion and Oracle at $365.5 billion. The top five represented 59.7% of the total, compared with 59.8% in the prior report; the top ten accounted for 82.5%, compared with 82.4%.
+
+💡 Insight:
+Palantir and Palo Alto Networks together represented approximately 30.5% of the dataset’s value, up from 30.2% in the prior report. Palantir’s lead over Palo Alto Networks narrowed to approximately $86.8 billion from $96.5 billion.
+
+⚠️ Not financial advice. For informational purposes only.

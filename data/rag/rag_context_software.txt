@@ -1,3 +1,22 @@
+## Report 2026-12-28
+
+### Executive Summary
+As of December 28, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.971 trillion**, approximately $9.9 billion, or 0.3%, above the December 21 report’s rounded figure. No entries or exits were recorded.
+
+Palantir remained first at $496.6 billion, followed by Palo Alto Networks at $409.9 billion and Oracle at $365.5 billion. The top five represented **59.7%** of the total, compared with 59.8% in the prior report; the top ten accounted for **82.5%**, compared with 82.4%.
+
+### Strategic Reflection
+Palantir and Palo Alto Networks together represented approximately **30.5%** of the dataset’s value, up from 30.2% in the prior report. Palantir’s lead over Palo Alto Networks narrowed to approximately $86.8 billion from $96.5 billion.
+
+The top five’s combined capitalization rose to **$1.773 trillion** from the prior report’s rounded $1.770 trillion. Companies ranked sixth through tenth represented **22.8%** of the total, compared with 22.6% previously.
+
+### Implications
+Based on the prior report’s rounded figures, the top five gained approximately $3.0 billion in combined value, while the remaining companies gained approximately $6.8 billion. The small decline in top-five concentration reflects a larger proportional gain among the remaining companies.
+
+Intuit rose one place to 12th as its capitalization increased 0.3%, while Datadog fell to 13th with a 5.1% decline. Okta rose to 16th with a 3.9% gain, while Workday fell to 17th with a 0.7% decline. Five companies outside the displayed top 20 are included in the aggregate figures, although their individual capitalizations are not shown.
+
+---
+
 ## Report 2026-12-21
 
 ### Executive Summary
@@ -52,22 +71,3 @@ The top five’s combined capitalization increased to **$1.578 trillion** from $
 Based on the prior report’s rounded figures, the top five gained approximately $5.5 billion in combined value, while the remaining companies lost approximately $12.0 billion. The shift increased the leading group’s share of the total despite the dataset’s overall decline.
 
 Palo Alto Networks rose one place as its capitalization increased 11.4%, while Oracle fell one place with a 15.4% decline. MongoDB fell to 20th after a 21.4% decline, while Zoom rose to 19th with a 0.9% gain. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.
-
----
-
-## Report 2026-11-30
-
-### Executive Summary
-As of November 30, 2026, the 25 companies in the dataset had a combined market capitalization of **$2.750 trillion**, approximately $145 billion, or 5.6%, above the previous report’s rounded $2.605 trillion. No entries or exits were recorded.
-
-Palantir remained first at $412.0 billion, followed by Oracle at $345.2 billion and Palo Alto Networks at $333.9 billion. CrowdStrike rose to fourth, ahead of SAP in fifth. The top five represented **57.2%** of the total, up from 56.4%; the top ten accounted for **81.0%**, up from 80.3%.
-
-### Strategic Reflection
-Palantir and Oracle together represented approximately **27.5%** of the dataset’s value, compared with 28.2% in the previous report. Palantir’s lead over Oracle widened to approximately $66.8 billion from $27.8 billion, based on the prior report’s rounded figures.
-
-The top five’s combined capitalization increased to **$1.573 trillion** from $1.470 trillion. Companies ranked sixth through tenth represented **23.8%** of the total, compared with 23.9% in the previous report.
-
-### Implications
-Based on the prior report’s rounded figures, the top five gained approximately $103 billion in combined value, while the remaining companies gained approximately $42 billion. The rise in top-five concentration reflects a larger proportional increase among the leading group.
-
-CrowdStrike rose one place as its capitalization increased 15.2%, while SAP fell one place despite a 2.0% increase. Zscaler rose to 15th with a 16.4% gain, and Workday fell to 16th with a 0.6% decline. Five companies outside the displayed top 20 are included in aggregate figures, although their individual capitalizations are not shown.

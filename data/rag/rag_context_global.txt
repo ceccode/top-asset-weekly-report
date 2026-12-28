@@ -1,3 +1,22 @@
+## Report 2026-12-28
+
+### Executive Summary
+As of December 28, 2026, the 46 tracked assets had a combined reported market capitalization of **$39.09 trillion**, approximately $0.41 trillion, or 1.1%, above the December 21 total. The asset count was unchanged, with no recorded entries or exits.
+
+Apple remained first at $5.01 trillion, followed by Alphabet at $3.56 trillion, Microsoft at $3.45 trillion, NVIDIA at $3.36 trillion and Amazon at $2.96 trillion. The top-five order was unchanged.
+
+### Strategic Reflection
+Technology-sector equities occupied three of the top five positions: Apple, Microsoft and NVIDIA. NVIDIA, Broadcom and AMD represented semiconductors in the top 20. AMD fell two places to 15th as its capitalization declined 4.93%, following a two-place rise in the previous report.
+
+Bitcoin remained 12th, with its capitalization rising 7.72% to $977.49 billion. Visa rose two places to 13th with a 3.72% increase, while Chevron rose two places to 22nd with a 4.46% increase.
+
+### Implications
+The top five accounted for **46.91%** of the reported aggregate, down approximately 0.28 percentage points from December 21. The top ten represented **66.69%**, down approximately 0.36 points. Both measures declined despite the increase in aggregate capitalization.
+
+Rank changes reflected relative capitalization movements: Procter & Gamble fell two places to 24th despite a 1.87% increase. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
+
+---
+
 ## Report 2026-12-21
 
 ### Executive Summary
@@ -52,22 +71,3 @@ Alphabet rose in rank despite a 1.57% decline in capitalization. NVIDIA fell two
 The top five accounted for **47.34%** of the reported aggregate, down approximately 0.56 percentage points from November 30. The top ten represented **66.13%**, down approximately 0.33 points. Both concentration measures declined for a second consecutive week, this time alongside a decline in the aggregate.
 
 The rank changes illustrate the importance of relative capitalization movements: Broadcom rose one place to seventh despite a 5.57% decline. Bitcoin fell from 11th to 12th, with its reported capitalization declining from $1.17 trillion to $957.36 billion. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
-
----
-
-## Report 2026-11-30
-
-### Executive Summary
-As of November 30, 2026, the 46 tracked assets had a combined reported market capitalization of **$39.26 trillion**, up approximately $0.15 trillion, or 0.4%, from November 23. The asset count was unchanged, with no recorded entries or exits.
-
-Apple remained first at $5.16 trillion, followed by NVIDIA at $3.64 trillion and Microsoft at $3.63 trillion. Alphabet and Amazon completed the top five. Eli Lilly rose two places to ninth, while Bitcoin fell two places to 11th.
-
-### Strategic Reflection
-Technology-sector equities occupied three of the top five positions: Apple, NVIDIA and Microsoft. NVIDIA, Broadcom and AMD represented semiconductors in the top 20, while Alphabet and Meta were classified as Communication Services.
-
-Eli Lilly’s capitalization increased 2.93% as it entered the top ten. Bitcoin’s capitalization fell 5.72% to $1.17 trillion. Outside the top 20, UnitedHealth rose one place to 28th with a 5.28% capitalization increase, following its decline in the previous report.
-
-### Implications
-The top five accounted for **47.90%** of the reported aggregate, down approximately 0.81 percentage points from November 23. The top ten represented **66.46%**, down approximately 0.18 points. Both concentration measures declined as the aggregate increased, reversing the previous week’s pattern.
-
-Rank changes reflect relative movements as well as individual capitalization changes: Johnson & Johnson fell one place to 17th despite a 0.83% increase. The aggregate combines equities and cryptocurrencies and represents reported market capitalizations rather than distinct underlying economic value.
