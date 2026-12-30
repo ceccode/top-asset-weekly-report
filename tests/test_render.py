@@ -122,3 +122,11 @@ def test_commentary_written_on_the_report_date_is_not_declared(ranked, llm_secti
         )
 
         assert "commentary_date" not in report
+
+
+def test_weekly_changes_state_what_they_compare_with(ranked, llm_sections):
+    report = render_report(
+        "2026-12-21", "global", ranked, {}, ([], [], []), llm_sections, compared_with="2026-12-15"
+    )
+
+    assert "## Weekly Changes\n\n*Compared with 2026-12-15 (6 days earlier)*\n\n**New Entries**" in report

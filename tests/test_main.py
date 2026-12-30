@@ -103,6 +103,7 @@ def workspace(tmp_path, monkeypatch, ranked):
 
 
 REPORT = cli.ReportId("2025-12-31", "global")
+TICKERS = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
 OFFLINE = cli.Options(use_llm=False)
 
 
@@ -150,3 +151,11 @@ def test_bug_in_an_extra_step_is_not_swallowed(workspace, monkeypatch):
 
     with pytest.raises(KeyError):
         cli.generate_report(REPORT, ["AAA"], OFFLINE)
+
+
+def test_report_states_the_snapshot_it_compares_with(workspace):
+    cli.generate_report(cli.ReportId("2025-12-24", "global"), TICKERS, OFFLINE)
+    cli.generate_report(REPORT, TICKERS, OFFLINE)
+
+    report = (workspace / "reports_dir/2025-12-31.global.md").read_text("utf-8")
+    assert "*Compared with 2025-12-24 (7 days earlier)*" in report

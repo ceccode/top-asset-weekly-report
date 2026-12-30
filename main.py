@@ -30,7 +30,12 @@ from rag import extract_rag_context, ensure_rag_context
 from llm import build_input, generate_llm_sections
 from render import render_report, save_report
 from report_id import DATE_FORMAT, SCOPES, ReportId
-from snapshot import load_previous_snapshot, save_snapshot_csv, save_snapshot_json
+from snapshot import (
+    load_previous_snapshot,
+    previous_snapshot_date,
+    save_snapshot_csv,
+    save_snapshot_json,
+)
 from telegram import generate_telegram_txt, save_telegram_txt
 from publisher import build_public
 
@@ -79,6 +84,7 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     logger.info(f"Ranked {len(ranked)} assets, total cap: {metrics.get('total_market_cap', 0):,.0f}")
 
     previous = load_previous_snapshot(SNAPSHOTS_DIR, scope, report.date)
+    compared_with = previous_snapshot_date(SNAPSHOTS_DIR, scope, report.date) if previous else None
     changes = calculate_changes(ranked, previous)
     entries, exits, movers = changes
     logger.info(f"Changes: {len(entries)} entries, {len(exits)} exits, {len(movers)} movers")
@@ -98,7 +104,9 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     input_data = build_input(report.date, ranked, metrics, changes)
     llm_sections = generate_llm_sections(input_data, rag_context, scope, api_key)
 
-    report_content = render_report(report.date, scope, ranked, metrics, changes, llm_sections)
+    report_content = render_report(
+        report.date, scope, ranked, metrics, changes, llm_sections, compared_with=compared_with
+    )
     report_path = REPORTS_DIR / report.markdown_name
     save_report(report_content, report_path)
 

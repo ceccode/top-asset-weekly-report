@@ -52,26 +52,38 @@ def load_snapshot(csv_path: Path) -> Optional[List[Asset]]:
         return None
 
 
-def load_previous_snapshot(snapshots_dir: Path, scope: str, current_date: str) -> Optional[Dict[str, Asset]]:
+def previous_snapshot_date(snapshots_dir: Path, scope: str, current_date: str) -> Optional[str]:
     """
-    Load the most recent previous snapshot for comparison.
-    Returns a dict mapping ticker -> asset, or None when there is none to compare with.
+    Date of the snapshot to compare with: the one nearest to a week earlier.
+
+    Not simply the latest one, which may come from an extra run a day before.
+    On a tie the more recent snapshot wins.
     """
     current = datetime.strptime(current_date, DATE_FORMAT)
 
-    for days_back in range(1, PREVIOUS_SNAPSHOT_DAYS + 1):
-        prev_date = (current - timedelta(days=days_back)).strftime(DATE_FORMAT)
-        csv_path = snapshots_dir / ReportId(prev_date, scope).csv_name
-
-        if csv_path.exists():
-            logger.info(f"Found previous snapshot: {csv_path}")
-            assets = load_snapshot(csv_path)
-            if assets is None:
-                return None
-            return {asset.ticker: asset for asset in assets}
-
-    logger.info(f"No previous snapshot found for {scope}")
+    for days_back in sorted(range(1, PREVIOUS_SNAPSHOT_DAYS + 1), key=lambda days: abs(days - 7)):
+        date = (current - timedelta(days=days_back)).strftime(DATE_FORMAT)
+        if (snapshots_dir / ReportId(date, scope).csv_name).exists():
+            return date
     return None
+
+
+def load_previous_snapshot(snapshots_dir: Path, scope: str, current_date: str) -> Optional[Dict[str, Asset]]:
+    """
+    Load the snapshot to compare with, as chosen by previous_snapshot_date.
+    Returns a dict mapping ticker -> asset, or None when there is none to compare with.
+    """
+    date = previous_snapshot_date(snapshots_dir, scope, current_date)
+    if date is None:
+        logger.info(f"No previous snapshot found for {scope}")
+        return None
+
+    csv_path = snapshots_dir / ReportId(date, scope).csv_name
+    logger.info(f"Found previous snapshot: {csv_path}")
+    assets = load_snapshot(csv_path)
+    if assets is None:
+        return None
+    return {asset.ticker: asset for asset in assets}
 
 
 def save_snapshot_csv(ranked_assets: List[Asset], filepath: Path) -> None:

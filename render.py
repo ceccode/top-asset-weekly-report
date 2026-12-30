@@ -1,6 +1,7 @@
 """Markdown report rendering."""
 
 import logging
+from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 
@@ -8,7 +9,7 @@ from asset import Asset
 from config import DISCLAIMER, DISCLAIMER_SHORT
 from llm import SECTION_HEADINGS
 from metrics import format_market_cap
-from report_id import ReportId
+from report_id import DATE_FORMAT, ReportId
 
 logger = logging.getLogger(__name__)
 
@@ -101,6 +102,14 @@ def render_changes_section(
     return "\n".join(lines) + "\n"
 
 
+def _render_comparison(date: str, compared_with: Optional[str]) -> str:
+    """State the baseline of the changes: runs can slip, so it is not always 7 days."""
+    if not compared_with:
+        return ""
+    days = (datetime.strptime(date, DATE_FORMAT) - datetime.strptime(compared_with, DATE_FORMAT)).days
+    return f"*Compared with {compared_with} ({days} day{'' if days == 1 else 's'} earlier)*\n\n"
+
+
 def _describe_rank_move(rank_delta: int) -> str:
     """Describe a rank change; a positive delta means the asset moved up."""
     if rank_delta == 0:
@@ -175,8 +184,9 @@ def render_report(
     changes: Tuple[List[str], List[str], List[Dict[str, Any]]],
     llm_sections: Dict[str, str],
     commentary_date: Optional[str] = None,
+    compared_with: Optional[str] = None,
 ) -> str:
-    """Render complete Markdown report."""
+    """Render complete Markdown report; `compared_with` is the date of the previous snapshot."""
     entries, exits, movers = changes
     report = ReportId(date, scope)
 
@@ -192,6 +202,7 @@ def render_report(
         "## Key Metrics\n\n",
         render_metrics_section(metrics) + "\n",
         "## Weekly Changes\n\n",
+        _render_comparison(date, compared_with),
         render_changes_section(entries, exits, movers) + "\n",
         "## Quantitative Observations\n\n",
         render_observations(ranked_assets, metrics) + "\n",
