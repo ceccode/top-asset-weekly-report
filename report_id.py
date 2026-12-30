@@ -52,6 +52,10 @@ class ReportId:
         return f"{self.stem}.md"
 
     @property
+    def html_name(self) -> str:
+        return f"{self.stem}.html"
+
+    @property
     def csv_name(self) -> str:
         return f"{self.stem}.csv"
 

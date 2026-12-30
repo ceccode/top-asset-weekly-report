@@ -235,6 +235,7 @@ public/
 ├── index.html              # Landing page
 ├── manifest.json           # Report index with metadata
 ├── reports/
+│   ├── YYYY-MM-DD.*.html   # Report pages
 │   └── YYYY-MM-DD.*.md     # Markdown reports
 ├── data/
 │   └── YYYY-MM-DD.*.json   # Structured JSON data

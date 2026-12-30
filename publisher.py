@@ -8,12 +8,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Any
 
+from markdown_it import MarkdownIt
+
 from config import REPORTS_DIR, SNAPSHOTS_DIR, DISCLAIMER, DISCLAIMER_SHORT
 from mdtext import extract_section, strip_inline_formatting, truncate_at_word
 from asset import Asset
 from llm import SECTION_HEADINGS
+from metrics import calculate_changes
 from report_id import SCOPES, ReportId
-from snapshot import load_snapshot
+from snapshot import load_previous_snapshot, load_snapshot
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +55,14 @@ def load_ranking(report: ReportId) -> List[Dict[str, Any]]:
     return [ranking_entry(asset) for asset in assets]
 
 
+def load_changes(report: ReportId) -> Dict[str, Any]:
+    """The weekly changes of a report, computed from its snapshot and the previous one."""
+    assets = load_snapshot(SNAPSHOTS_DIR / report.csv_name) or []
+    previous = load_previous_snapshot(SNAPSHOTS_DIR, report.scope, report.date) if assets else None
+    entries, exits, movers = calculate_changes(assets, previous)
+    return {"entries": entries, "exits": exits, "movers": movers}
+
+
 def load_metrics_from_json(json_path: Path) -> Dict[str, Any]:
     """Load metrics from JSON snapshot."""
     if not json_path.exists():
@@ -70,6 +81,7 @@ def generate_report_json(
     report: ReportId,
     ranking: List[Dict[str, Any]],
     metrics: Dict[str, Any],
+    changes: Dict[str, Any],
     has_telegram: bool,
 ) -> Dict[str, Any]:
     """Generate structured JSON for a single report."""
@@ -84,9 +96,7 @@ def generate_report_json(
             "total_market_cap_top_n": metrics.get("total_market_cap", 0),
             "top5_concentration": metrics.get("top5_concentration", 0),
             "top10_concentration": metrics.get("top10_concentration", 0),
-            "entries": [],  # Will be populated from metrics if available
-            "exits": [],
-            "movers": [],
+            **changes,
         },
         "paths": {
             "markdown": f"reports/{report.markdown_name}",
@@ -106,7 +116,8 @@ def get_all_reports(public_reports_dir: Path) -> List[Dict[str, str]]:
         if report:
             reports.append({"date": report.date, "scope": report.scope, "path": md_file})
     
-    # Sort by date descending
+    # Newest first, scopes in alphabetical order within a date
+    reports.sort(key=lambda x: x["scope"])
     reports.sort(key=lambda x: x["date"], reverse=True)
     return reports
 
@@ -156,6 +167,7 @@ def generate_manifest(public_dir: Path) -> Dict[str, Any]:
             "source": "Yahoo Finance",
             "disclaimer": DISCLAIMER_SHORT,
             "paths": {
+                "html": f"reports/{report.html_name}",
                 "markdown": f"reports/{report.markdown_name}",
                 "json": f"data/{report.json_name}" if json_path.exists() else None,
                 "telegram": f"telegram/{report.telegram_public_name}" if telegram_path.exists() else None,
@@ -172,57 +184,79 @@ def generate_manifest(public_dir: Path) -> Dict[str, Any]:
     }
 
 
-def generate_index_html(manifest: Dict[str, Any]) -> str:
-    """Generate minimal index.html landing page."""
-    latest = manifest.get("latest", {})
-    reports = manifest.get("reports", [])[:10]  # Last 10
-    
-    latest_links = ""
-    for scope, info in latest.items():
-        scope_label = ReportId(info["date"], scope).label
-        latest_links += f'<li><a href="{info["markdown"]}">{scope_label}</a> ({info["date"]})</li>\n'
-    
-    reports_links = ""
-    for r in reports:
-        reports_links += f'<li><a href="{r["paths"]["markdown"]}">{r["title"]}</a></li>\n'
-    
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
-    <title>Top Assets Weekly Report</title>
-    <style>
-        body {{
+PAGE_STYLE = """
+        body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             max-width: 800px;
             margin: 0 auto;
             padding: 2rem;
             line-height: 1.6;
             color: #333;
-        }}
-        h1 {{ color: #1a1a1a; }}
-        h2 {{ color: #444; margin-top: 2rem; }}
-        a {{ color: #0066cc; }}
-        ul {{ padding-left: 1.5rem; }}
-        li {{ margin: 0.5rem 0; }}
-        .disclaimer {{
+        }
+        h1 { color: #1a1a1a; }
+        h2 { color: #444; margin-top: 2rem; }
+        a { color: #0066cc; }
+        ul { padding-left: 1.5rem; }
+        li { margin: 0.5rem 0; }
+        .disclaimer {
             margin-top: 3rem;
             padding: 1rem;
             background: #f5f5f5;
             border-radius: 4px;
             font-size: 0.9rem;
             color: #666;
-        }}
-        .meta {{
+        }
+        .meta {
             font-size: 0.85rem;
             color: #888;
-        }}
-    </style>
+        }
+        table { border-collapse: collapse; display: block; overflow-x: auto; }
+        th, td { border: 1px solid #ddd; padding: 0.3rem 0.6rem; text-align: left; }
+    """
+
+
+def _html_page(title: str, body: str) -> str:
+    """The shell shared by the index and the report pages."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
+    <title>{title}</title>
+    <style>{PAGE_STYLE}</style>
 </head>
 <body>
-    <h1>📊 Top Assets Weekly Report</h1>
+{body}
+    <script data-goatcounter="https://topweeklyasset.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+"""
+
+
+def render_report_html(report: ReportId, md_text: str) -> str:
+    """A Markdown report as a web page, without its frontmatter; raw HTML in it is escaped."""
+    text = re.sub(r"\A---\n.*?\n---\n", "", md_text, flags=re.DOTALL)
+    content = MarkdownIt("commonmark", {"html": False}).enable("table").render(text)
+    return _html_page(report.title, f'<p><a href="../index.html">All reports</a></p>\n{content}')
+
+
+def generate_index_html(manifest: Dict[str, Any]) -> str:
+    """Generate minimal index.html landing page."""
+    latest = manifest.get("latest", {})
+    reports = manifest.get("reports", [])
+    
+    latest_links = ""
+    for scope, info in latest.items():
+        report = ReportId(info["date"], scope)
+        latest_links += f'<li><a href="reports/{report.html_name}">{report.label}</a> ({report.date})</li>\n'
+    
+    reports_links = ""
+    for r in reports:
+        reports_links += f'<li><a href="{r["paths"]["html"]}">{r["title"]}</a></li>\n'
+    
+    return _html_page("Top Assets Weekly Report", f"""    <h1>📊 Top Assets Weekly Report</h1>
     <p>Weekly reports on the top assets by market capitalization.</p>
     
     <h2>📈 Latest Reports</h2>
@@ -245,12 +279,7 @@ def generate_index_html(manifest: Dict[str, Any]) -> str:
     </div>
     
     <p class="meta">Generated: {manifest.get("generated_at_utc", "N/A")}</p>
-    
-    <script data-goatcounter="https://topweeklyasset.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
-"""
+""")
 
 
 def _publish_report(report: ReportId) -> None:
@@ -258,12 +287,15 @@ def _publish_report(report: ReportId) -> None:
     md_dst = PUBLIC_DIR / "reports" / report.markdown_name
     shutil.copy2(REPORTS_DIR / report.markdown_name, md_dst)
     logger.info(f"Copied: {md_dst}")
+    html_page = render_report_html(report, md_dst.read_text(encoding="utf-8"))
+    (PUBLIC_DIR / "reports" / report.html_name).write_text(html_page, encoding="utf-8")
     
     telegram_src = SNAPSHOTS_DIR / report.telegram_snapshot_name
     report_json = generate_report_json(
         report,
         load_ranking(report),
         load_metrics_from_json(SNAPSHOTS_DIR / report.json_name),
+        load_changes(report),
         has_telegram=telegram_src.exists(),
     )
     json_dst = PUBLIC_DIR / "data" / report.json_name
