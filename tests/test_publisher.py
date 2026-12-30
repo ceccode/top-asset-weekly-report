@@ -129,3 +129,9 @@ def test_index_lists_the_whole_archive(workspace, ranked, llm_sections):
 
     index = (workspace / "public/index.html").read_text(encoding="utf-8")
     assert all(f"Report - {date}</a>" in index for date in dates)
+
+
+def test_page_policy_lets_the_visit_counter_connect():
+    page = publisher.generate_index_html({})
+
+    assert "connect-src 'self' https://topweeklyasset.goatcounter.com;" in page
