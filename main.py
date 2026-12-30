@@ -27,7 +27,7 @@ from metrics import (
     calculate_changes,
 )
 from rag import extract_rag_context, ensure_rag_context
-from llm import build_input, generate_llm_sections
+from llm import build_input, generate_llm_sections, is_placeholder
 from render import render_report, save_report
 from report_id import DATE_FORMAT, SCOPES, ReportId
 from snapshot import (
@@ -53,6 +53,10 @@ TICKER_SOURCES = {
     "software": get_software_tickers,
 }
 
+# Below this share of fetched tickers the totals and exits would be wrong
+MIN_FETCHED_SHARE = 0.9
+
+
 @dataclass(frozen=True)
 class Options:
     """How a report is generated, as chosen on the command line."""
@@ -75,8 +79,8 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     logger.info(f"Fetching data for {len(tickers)} tickers...")
     assets = fetch_all_tickers(tickers)
 
-    if not assets:
-        logger.error(f"No valid data fetched for {scope} report. Aborting.")
+    if not assets or len(assets) < MIN_FETCHED_SHARE * len(tickers):
+        logger.error(f"Only {len(assets)}/{len(tickers)} tickers fetched for {scope} report. Aborting.")
         return False
 
     ranked = rank_by_market_cap(assets, options.top_n)
@@ -103,6 +107,10 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     api_key = get_openai_api_key() if options.use_llm else None
     input_data = build_input(report.date, ranked, metrics, changes)
     llm_sections = generate_llm_sections(input_data, rag_context, scope, api_key)
+
+    if api_key and is_placeholder(llm_sections):
+        logger.error(f"No usable commentary for {scope} report. Aborting.")
+        return False
 
     report_content = render_report(
         report.date, scope, ranked, metrics, changes, llm_sections, compared_with=compared_with

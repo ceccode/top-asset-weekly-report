@@ -153,6 +153,30 @@ def test_bug_in_an_extra_step_is_not_swallowed(workspace, monkeypatch):
         cli.generate_report(REPORT, ["AAA"], OFFLINE)
 
 
+def test_partial_yahoo_answer_fails_the_report_and_writes_nothing(workspace):
+    tickers = TICKERS + ["GGG"]  # six of seven fetched, below the 90% threshold
+
+    assert cli.generate_report(REPORT, tickers, OFFLINE) is False
+    assert list((workspace / "reports_dir").iterdir()) == []
+    assert list((workspace / "snapshots_dir").iterdir()) == []
+
+
+def test_a_few_missing_tickers_are_tolerated(workspace, monkeypatch, ranked):
+    many = [replace(ranked[0], ticker=f"T{i}", rank=None) for i in range(9)]
+    monkeypatch.setattr(cli, "fetch_all_tickers", lambda tickers: many)
+
+    assert cli.generate_report(REPORT, [f"T{i}" for i in range(10)], OFFLINE) is True
+
+
+def test_missing_commentary_fails_the_report_when_the_llm_was_expected(workspace, monkeypatch):
+    real = cli.generate_llm_sections
+    monkeypatch.setattr(cli, "get_openai_api_key", lambda: "key")
+    monkeypatch.setattr(cli, "generate_llm_sections", lambda data, rag, scope, key: real(data, rag, scope, None))
+
+    assert cli.generate_report(REPORT, TICKERS, cli.Options()) is False
+    assert list((workspace / "reports_dir").iterdir()) == []
+
+
 def test_report_states_the_snapshot_it_compares_with(workspace):
     cli.generate_report(cli.ReportId("2025-12-24", "global"), TICKERS, OFFLINE)
     cli.generate_report(REPORT, TICKERS, OFFLINE)

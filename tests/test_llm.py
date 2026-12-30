@@ -59,13 +59,13 @@ def openai_answers(monkeypatch):
     class OpenAIError(Exception):
         pass
 
-    def install(outcome):
+    def install(outcome, status="completed"):
         class Responses:
             def create(self, **kwargs):
                 module.requests.append(kwargs)
                 if isinstance(outcome, Exception):
                     raise outcome
-                return SimpleNamespace(output_text=outcome)
+                return SimpleNamespace(output_text=outcome, status=status)
 
         class OpenAI:
             def __init__(self, api_key):
@@ -158,6 +158,12 @@ def test_placeholders_are_told_apart_from_llm_output():
 
     assert is_placeholder(placeholders)
     assert not is_placeholder({"executive_summary": "A", "strategic_reflection": "B", "implications": "C"})
+
+
+def test_truncated_answer_falls_back_to_placeholders(openai_answers):
+    openai_answers(ANSWER, status="incomplete")
+
+    assert is_placeholder(generate_llm_sections({}, "", "global", api_key="key"))
 
 
 @pytest.mark.parametrize("heading", ["# {}", "## {}", "#### {}", "### **{}**", "### 1. {}", "### {}:"])

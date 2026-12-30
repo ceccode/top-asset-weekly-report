@@ -101,6 +101,9 @@ The suite runs offline: Yahoo Finance and OpenAI are never called.
 `main.py` exits with `0` only when every requested report was generated (and,
 with `--publish`, the public folder was built). A partial run exits with `1`.
 
+A report is not generated when fewer than 90% of its tickers were fetched, or when
+an API key is set but the LLM gave no usable commentary.
+
 ## LLM Integration (Optional)
 
 To enable AI-generated editorial sections:

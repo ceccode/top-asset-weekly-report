@@ -189,6 +189,11 @@ def _call_openai(
         logger.error(f"LLM call to {model} failed: {e}")
         return _generate_placeholders(input_data, report_type)
     
+    # Anything but "completed" is cut short, e.g. by max_output_tokens
+    if response.status != "completed":
+        logger.error(f"LLM answer from {model} is {response.status}, discarded")
+        return _generate_placeholders(input_data, report_type)
+
     # The API may answer with no text at all (e.g. a refusal)
     content = response.output_text or ""
     return _parse_llm_response(content, input_data, report_type)
