@@ -158,3 +158,24 @@ def test_placeholders_are_told_apart_from_llm_output():
 
     assert is_placeholder(placeholders)
     assert not is_placeholder({"executive_summary": "A", "strategic_reflection": "B", "implications": "C"})
+
+
+@pytest.mark.parametrize("heading", ["# {}", "## {}", "#### {}", "### **{}**", "### 1. {}", "### {}:"])
+def test_section_headings_are_recognized_in_any_style(heading):
+    titles = ["Executive Summary", "Strategic Reflection", "Implications"]
+    answer = "\n\n".join(f"{heading.format(t)}\n{body}" for t, body in zip(titles, "ABC"))
+
+    assert _parse_llm_response(answer, {}, "global") == {
+        "executive_summary": "A",
+        "strategic_reflection": "B",
+        "implications": "C",
+    }
+
+
+def test_subheadings_stay_in_their_section_below_the_report_headings():
+    answer = ANSWER.replace("\nB\n", "\nB\n\n## Sub\nmore\n\n#### Deeper\nend\n")
+
+    sections = _parse_llm_response(answer, {}, "global")
+
+    assert sections["strategic_reflection"] == "B\n\n### Sub\nmore\n\n#### Deeper\nend"
+    assert sections["implications"] == "C"
