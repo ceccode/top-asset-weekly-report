@@ -1,0 +1,47 @@
+rank,ticker,name,quote_type,currency,market_cap,price,sector,industry
+1,AAPL,Apple Inc.,EQUITY,USD,4990351441920,343.4,Technology,Consumer Electronics
+2,GOOGL,Alphabet Inc.,EQUITY,USD,3510551445504,285.55,Communication Services,Internet Content & Information
+3,MSFT,Microsoft Corporation,EQUITY,USD,3429713575936,461.84,Technology,Software - Infrastructure
+4,NVDA,NVIDIA Corporation,EQUITY,USD,3362640101376,140.11,Technology,Semiconductors
+5,AMZN,"Amazon.com, Inc.",EQUITY,USD,2962691457024,273.99,Consumer Cyclical,Internet Retail
+6,AVGO,Broadcom Inc.,EQUITY,USD,1903926968320,397.98,Technology,Semiconductors
+7,META,"Meta Platforms, Inc.",EQUITY,USD,1845785001984,722.07,Communication Services,Internet Content & Information
+8,TSLA,"Tesla, Inc.",EQUITY,USD,1518807678976,384.24,Consumer Cyclical,Auto Manufacturers
+9,BRK-B,Berkshire Hathaway Inc.,EQUITY,USD,1255335919616,590.88,Financial Services,Insurance - Diversified
+10,LLY,Eli Lilly and Company,EQUITY,USD,1202853249024,1350.39,Healthcare,Drug Manufacturers - General
+11,WMT,Walmart Inc.,EQUITY,USD,986720567296,124.61,Consumer Defensive,Discount Stores
+12,BTC-USD,Bitcoin USD,CRYPTOCURRENCY,USD,966019186688,48005.53,,
+13,V,Visa Inc.,EQUITY,USD,833136689152,446.89,Financial Services,Credit Services
+14,JPM,JPMorgan Chase & Co.,EQUITY,USD,826399129600,311.19,Financial Services,Banks - Diversified
+15,AMD,"Advanced Micro Devices, Inc.",EQUITY,USD,789383544832,476.95,Technology,Semiconductors
+16,XOM,ExxonMobil Holdings Corporation,EQUITY,USD,664260575232,162.84,Energy,Oil & Gas Integrated
+17,JNJ,Johnson & Johnson,EQUITY,USD,625419223040,259.8,Healthcare,Drug Manufacturers - General
+18,MA,Mastercard Incorporated,EQUITY,USD,595170099200,683.18,Financial Services,Credit Services
+19,CSCO,"Cisco Systems, Inc.",EQUITY,USD,532033372160,134.95,Technology,Communication Equipment
+20,ABBV,AbbVie Inc.,EQUITY,USD,521517531136,295.04,Healthcare,Drug Manufacturers - General
+21,COST,Costco Wholesale Corporation,EQUITY,USD,468992851968,1056.83,Consumer Defensive,Discount Stores
+22,CVX,Chevron Corporation,EQUITY,USD,419773218816,215.13,Energy,Oil & Gas Integrated
+23,KO,The Coca-Cola Company,EQUITY,USD,407390126080,94.7,Consumer Defensive,Beverages - Non-Alcoholic
+24,PG,The Procter & Gamble Company,EQUITY,USD,406330540032,175.31,Consumer Defensive,Household & Personal Products
+25,ORCL,Oracle Corporation,EQUITY,USD,361852665856,115.26,Technology,Software - Infrastructure
+26,MRK,"Merck & Co., Inc.",EQUITY,USD,340401127424,138.08,Healthcare,Drug Manufacturers - General
+27,HD,"The Home Depot, Inc.",EQUITY,USD,329650438144,330.36,Consumer Cyclical,Home Improvement Retail
+28,UNH,UnitedHealth Group Incorporated,EQUITY,USD,317057597440,353.85,Healthcare,Healthcare Plans
+29,INTC,Intel Corporation,EQUITY,USD,305612488704,57.5,Technology,Semiconductors
+30,TMO,Thermo Fisher Scientific Inc.,EQUITY,USD,270346911744,729.65,Healthcare,Diagnostics & Research
+31,TXN,Texas Instruments Incorporated,EQUITY,USD,266830069760,292.01,Technology,Semiconductors
+32,NFLX,"Netflix, Inc.",EQUITY,USD,258821718016,63.03,Communication Services,Entertainment
+33,DIS,The Walt Disney Company,EQUITY,USD,231438024704,135.5,Communication Services,Entertainment
+34,MCD,McDonald's Corporation,EQUITY,USD,204776407040,290.14,Consumer Cyclical,Restaurants
+35,PEP,"PepsiCo, Inc.",EQUITY,USD,193304838144,141.85,Consumer Defensive,Beverages - Non-Alcoholic
+36,ETH-USD,Ethereum USD,CRYPTOCURRENCY,USD,187678015488,1534.24,,
+37,QCOM,QUALCOMM Incorporated,EQUITY,USD,174495596544,163.08,Technology,Semiconductors
+38,ACN,Accenture plc,EQUITY,USD,136070299648,230.71,Technology,Information Technology Services
+39,CRM,"Salesforce, Inc.",EQUITY,USD,124406833152,156.29,Technology,Software - Application
+40,ADBE,Adobe Inc.,EQUITY,USD,79789891584,205.01,Technology,Software - Application
+41,BNB-USD,BNB USD,CRYPTOCURRENCY,USD,59944984576,455.58,,
+42,NKE,"NIKE, Inc.",EQUITY,USD,49639018496,33.42,Consumer Cyclical,Footwear & Accessories
+43,XRP-USD,XRP USD,CRYPTOCURRENCY,USD,47688495104,0.748,,
+44,SOL-USD,Solana USD,CRYPTOCURRENCY,USD,35336810496,59.22,,
+45,DOGE-USD,Dogecoin USD,CRYPTOCURRENCY,USD,7251688448,0.04613,,
+46,ADA-USD,Cardano USD,CRYPTOCURRENCY,USD,4519404032,0.12264,,
