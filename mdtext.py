@@ -5,8 +5,8 @@ import re
 
 def extract_section(md_text: str, heading: str) -> str:
     """Return the body of the `## heading` section, or "" when it is missing."""
-    pattern = rf"##\s*{re.escape(heading)}\s*\n(.*?)(?=\n##|\Z)"
-    match = re.search(pattern, md_text, re.DOTALL | re.IGNORECASE)
+    pattern = rf"^##\s+{re.escape(heading)}\s*\n(.*?)(?=\n##\s|\Z)"
+    match = re.search(pattern, md_text, re.DOTALL | re.IGNORECASE | re.MULTILINE)
     return match.group(1).strip() if match else ""
 
 

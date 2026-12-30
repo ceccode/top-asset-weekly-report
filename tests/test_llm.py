@@ -59,13 +59,13 @@ def openai_answers(monkeypatch):
     class OpenAIError(Exception):
         pass
 
-    def install(outcome):
+    def install(outcome, status="completed"):
         class Responses:
             def create(self, **kwargs):
                 module.requests.append(kwargs)
                 if isinstance(outcome, Exception):
                     raise outcome
-                return SimpleNamespace(output_text=outcome)
+                return SimpleNamespace(output_text=outcome, status=status)
 
         class OpenAI:
             def __init__(self, api_key):
@@ -158,3 +158,30 @@ def test_placeholders_are_told_apart_from_llm_output():
 
     assert is_placeholder(placeholders)
     assert not is_placeholder({"executive_summary": "A", "strategic_reflection": "B", "implications": "C"})
+
+
+def test_truncated_answer_falls_back_to_placeholders(openai_answers):
+    openai_answers(ANSWER, status="incomplete")
+
+    assert is_placeholder(generate_llm_sections({}, "", "global", api_key="key"))
+
+
+@pytest.mark.parametrize("heading", ["# {}", "## {}", "#### {}", "### **{}**", "### 1. {}", "### {}:"])
+def test_section_headings_are_recognized_in_any_style(heading):
+    titles = ["Executive Summary", "Strategic Reflection", "Implications"]
+    answer = "\n\n".join(f"{heading.format(t)}\n{body}" for t, body in zip(titles, "ABC"))
+
+    assert _parse_llm_response(answer, {}, "global") == {
+        "executive_summary": "A",
+        "strategic_reflection": "B",
+        "implications": "C",
+    }
+
+
+def test_subheadings_stay_in_their_section_below_the_report_headings():
+    answer = ANSWER.replace("\nB\n", "\nB\n\n## Sub\nmore\n\n#### Deeper\nend\n")
+
+    sections = _parse_llm_response(answer, {}, "global")
+
+    assert sections["strategic_reflection"] == "B\n\n### Sub\nmore\n\n#### Deeper\nend"
+    assert sections["implications"] == "C"

@@ -73,7 +73,7 @@ def test_build_public_publishes_report_data_manifest_and_index(workspace, ranked
     assert [a["ticker"] for a in entry["top10"]] == ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
 
     index = (public / "index.html").read_text(encoding="utf-8")
-    assert '<a href="reports/2025-12-31.global.md">' in index
+    assert '<a href="reports/2025-12-31.global.html">' in index
 
 
 def test_build_public_fails_when_there_is_nothing_to_publish(workspace):
@@ -95,3 +95,37 @@ def test_build_public_from_scratch_includes_the_whole_archive(workspace, ranked,
         ("2025-12-31", "global"),
     ]
     assert (workspace / "public" / "data" / "2025-12-24.software.json").exists()
+
+
+def test_published_json_holds_the_weekly_changes(workspace, ranked, llm_sections):
+    write_report_files(workspace, "2025-12-24", "global", ranked[1:], llm_sections)
+    write_report_files(workspace, "2025-12-31", "global", ranked[:5], llm_sections)
+
+    publisher.build_public("2025-12-31", ["global"])
+
+    data = json.loads((workspace / "public/data/2025-12-31.global.json").read_text(encoding="utf-8"))
+    assert data["metrics"]["entries"] == ["AAA"]
+    assert data["metrics"]["exits"] == ["FFF"]
+
+
+def test_report_page_shows_the_table_and_escapes_raw_html(ranked, llm_sections):
+    sections = {**llm_sections, "implications": "<script>alert(1)</script>"}
+    markdown = render_report("2025-12-31", "global", ranked, {}, ([], [], []), sections)
+
+    page = publisher.render_report_html(publisher.ReportId("2025-12-31", "global"), markdown)
+
+    assert "<title>Global Assets Weekly Report - 2025-12-31</title>" in page
+    assert "<td>AAA</td>" in page
+    assert "source: Yahoo Finance" not in page
+    assert "<script>alert" not in page
+
+
+def test_index_lists_the_whole_archive(workspace, ranked, llm_sections):
+    dates = [f"2025-12-{day:02d}" for day in range(1, 13)]
+    for date in dates:
+        write_report_files(workspace, date, "global", ranked, llm_sections)
+
+    publisher.build_public(dates[-1], ["global"])
+
+    index = (workspace / "public/index.html").read_text(encoding="utf-8")
+    assert all(f"Report - {date}</a>" in index for date in dates)

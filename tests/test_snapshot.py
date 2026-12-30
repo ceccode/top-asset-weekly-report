@@ -2,7 +2,13 @@ import csv
 import json
 from dataclasses import replace
 
-from snapshot import load_previous_snapshot, load_snapshot, save_snapshot_csv, save_snapshot_json
+from snapshot import (
+    load_previous_snapshot,
+    load_snapshot,
+    previous_snapshot_date,
+    save_snapshot_csv,
+    save_snapshot_json,
+)
 
 
 def test_snapshot_csv_round_trips_the_ranking(tmp_path, ranked):
@@ -65,7 +71,7 @@ def test_snapshot_json_holds_assets_and_metrics(tmp_path, ranked):
     assert len(data["assets"]) == 6
 
 
-def test_previous_snapshot_is_the_closest_earlier_one(tmp_path, ranked):
+def test_previous_snapshot_is_the_one_a_week_earlier(tmp_path, ranked):
     save_snapshot_csv(ranked, tmp_path / "2025-12-17.global.csv")
     save_snapshot_csv(ranked[:2], tmp_path / "2025-12-24.global.csv")
     save_snapshot_csv(ranked[:1], tmp_path / "2025-12-31.global.csv")
@@ -86,3 +92,21 @@ def test_unreadable_previous_snapshot_is_ignored(tmp_path):
     (tmp_path / "2025-12-24.global.csv").write_text("rank,name\n1,Alpha\n", encoding="utf-8")
 
     assert load_previous_snapshot(tmp_path, "global", "2025-12-31") is None
+
+
+def test_snapshot_of_an_extra_run_is_not_the_weekly_baseline(tmp_path, ranked):
+    for date in ["2025-12-24", "2025-12-30"]:
+        save_snapshot_csv(ranked, tmp_path / f"{date}.global.csv")
+
+    assert previous_snapshot_date(tmp_path, "global", "2025-12-31") == "2025-12-24"
+
+
+def test_nearest_to_a_week_is_the_baseline_when_a_run_slipped(tmp_path, ranked):
+    for date in ["2026-12-07", "2026-12-15"]:
+        save_snapshot_csv(ranked, tmp_path / f"{date}.global.csv")
+
+    assert previous_snapshot_date(tmp_path, "global", "2026-12-21") == "2026-12-15"
+
+
+def test_no_baseline_without_snapshots(tmp_path):
+    assert previous_snapshot_date(tmp_path, "global", "2025-12-31") is None

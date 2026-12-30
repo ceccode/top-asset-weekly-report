@@ -189,19 +189,34 @@ def _call_openai(
         logger.error(f"LLM call to {model} failed: {e}")
         return _generate_placeholders(input_data, report_type)
     
+    # Anything but "completed" is cut short, e.g. by max_output_tokens
+    if response.status != "completed":
+        logger.error(f"LLM answer from {model} is {response.status}, discarded")
+        return _generate_placeholders(input_data, report_type)
+
     # The API may answer with no text at all (e.g. a refusal)
     content = response.output_text or ""
     return _parse_llm_response(content, input_data, report_type)
 
 
 def _parse_llm_response(content: str, input_data: Dict[str, Any], report_type: str) -> Dict[str, str]:
-    """Parse LLM response into separate sections."""
-    sections = {}
-    for key, heading in SECTION_HEADINGS.items():
-        match = re.search(
-            rf"###?\s*{re.escape(heading)}\s*\n(.*?)(?=###|\Z)", content, re.DOTALL | re.IGNORECASE
-        )
-        sections[key] = match.group(1).strip() if match else ""
+    """
+    Parse LLM response into separate sections.
+
+    A section runs until the next known heading, whatever its level or
+    emphasis, so the subheadings the model adds stay in it.
+    """
+    titles = "|".join(re.escape(heading) for heading in SECTION_HEADINGS.values())
+    heading_line = rf"^#{{1,6}}[ \t]*(?:\d+\.[ \t]*)?\**[ \t]*({titles})[ \t]*:?\**:?[ \t]*$"
+    # Text before the first heading, then alternating titles and bodies
+    parts = re.split(heading_line, content, flags=re.MULTILINE | re.IGNORECASE)
+    bodies = {title.lower(): body.strip() for title, body in zip(parts[1::2], parts[2::2])}
+
+    sections = {
+        # "#" and "##" are the report's own levels
+        key: re.sub(r"^#{1,2}(?=[ \t])", "###", bodies.get(heading.lower(), ""), flags=re.MULTILINE)
+        for key, heading in SECTION_HEADINGS.items()
+    }
     
     # Fallback to placeholders for any missing sections
     if not all(sections.values()):

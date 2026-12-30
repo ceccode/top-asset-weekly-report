@@ -22,3 +22,9 @@ def test_truncate_keeps_short_text_untouched():
 
 def test_truncate_cuts_at_a_word_boundary():
     assert truncate_at_word("one two three four five", 15) == "one two three…"
+
+
+def test_section_keeps_its_subheadings():
+    text = "## One\n\nbody\n\n### Sub\n\nmore\n\n## Two\n\nother\n"
+
+    assert extract_section(text, "One") == "body\n\n### Sub\n\nmore"

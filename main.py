@@ -15,7 +15,6 @@ from typing import List, Optional
 from config import (
     REPORTS_DIR,
     SNAPSHOTS_DIR,
-    RAG_DIR,
     get_global_tickers,
     get_software_tickers,
     get_openai_api_key,
@@ -26,11 +25,16 @@ from metrics import (
     calculate_metrics,
     calculate_changes,
 )
-from rag import extract_rag_context, ensure_rag_context
-from llm import build_input, generate_llm_sections
+from rag import extract_rag_context
+from llm import build_input, generate_llm_sections, is_placeholder
 from render import render_report, save_report
-from report_id import DATE_FORMAT, SCOPES, ReportId
-from snapshot import load_previous_snapshot, save_snapshot_csv, save_snapshot_json
+from report_id import DATE_FORMAT, SCOPES, ReportId, is_valid_date
+from snapshot import (
+    load_previous_snapshot,
+    previous_snapshot_date,
+    save_snapshot_csv,
+    save_snapshot_json,
+)
 from telegram import generate_telegram_txt, save_telegram_txt
 from publisher import build_public
 
@@ -48,6 +52,10 @@ TICKER_SOURCES = {
     "software": get_software_tickers,
 }
 
+# Below this share of fetched tickers the totals and exits would be wrong
+MIN_FETCHED_SHARE = 0.9
+
+
 @dataclass(frozen=True)
 class Options:
     """How a report is generated, as chosen on the command line."""
@@ -55,7 +63,6 @@ class Options:
     rag_k: int = 4
     use_llm: bool = True
     telegram: bool = True
-    rag_check: bool = True
 
 
 def generate_report(report: ReportId, tickers: List[str], options: Options) -> bool:
@@ -70,8 +77,8 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     logger.info(f"Fetching data for {len(tickers)} tickers...")
     assets = fetch_all_tickers(tickers)
 
-    if not assets:
-        logger.error(f"No valid data fetched for {scope} report. Aborting.")
+    if not assets or len(assets) < MIN_FETCHED_SHARE * len(tickers):
+        logger.error(f"Only {len(assets)}/{len(tickers)} tickers fetched for {scope} report. Aborting.")
         return False
 
     ranked = rank_by_market_cap(assets, options.top_n)
@@ -79,6 +86,7 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     logger.info(f"Ranked {len(ranked)} assets, total cap: {metrics.get('total_market_cap', 0):,.0f}")
 
     previous = load_previous_snapshot(SNAPSHOTS_DIR, scope, report.date)
+    compared_with = previous_snapshot_date(SNAPSHOTS_DIR, scope, report.date) if previous else None
     changes = calculate_changes(ranked, previous)
     entries, exits, movers = changes
     logger.info(f"Changes: {len(entries)} entries, {len(exits)} exits, {len(movers)} movers")
@@ -87,7 +95,6 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     save_snapshot_csv(ranked, csv_path)
     save_snapshot_json(ranked, metrics, SNAPSHOTS_DIR / report.json_name)
 
-    # Context for the LLM; the RAG file itself is written once, by ensure_rag_context below
     rag_context = extract_rag_context(REPORTS_DIR, scope, report.date, options.rag_k)
     if rag_context:
         logger.info(f"RAG context extracted ({len(rag_context)} chars)")
@@ -98,23 +105,23 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     input_data = build_input(report.date, ranked, metrics, changes)
     llm_sections = generate_llm_sections(input_data, rag_context, scope, api_key)
 
-    report_content = render_report(report.date, scope, ranked, metrics, changes, llm_sections)
+    if api_key and is_placeholder(llm_sections):
+        logger.error(f"No usable commentary for {scope} report. Aborting.")
+        return False
+
+    report_content = render_report(
+        report.date, scope, ranked, metrics, changes, llm_sections, compared_with=compared_with
+    )
     report_path = REPORTS_DIR / report.markdown_name
     save_report(report_content, report_path)
 
-    # Telegram text and RAG refresh are extras: failing to write them does not fail the report
+    # The Telegram text is an extra: failing to write it does not fail the report
     if options.telegram:
         telegram_txt = generate_telegram_txt(report.date, scope, report_content, csv_path)
         try:
             save_telegram_txt(telegram_txt, SNAPSHOTS_DIR / report.telegram_snapshot_name)
         except OSError as e:
             logger.warning(f"Failed to save Telegram TXT: {e}")
-
-    if options.rag_check:
-        try:
-            ensure_rag_context(RAG_DIR, REPORTS_DIR, scope, k=options.rag_k)
-        except OSError as e:
-            logger.warning(f"Failed to update RAG context: {e}")
 
     logger.info(f"✓ {scope} report complete: {report_path}")
     return True
@@ -160,11 +167,6 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="Disable Telegram TXT generation",
     )
     parser.add_argument(
-        "--no-rag-check",
-        action="store_true",
-        help="Disable RAG freshness check and regeneration",
-    )
-    parser.add_argument(
         "--publish",
         action="store_true",
         help="Build public/ folder for GitHub Pages after generating reports",
@@ -190,10 +192,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     """Run the CLI. Returns the exit code: 0 only when every requested report was generated."""
     args = parse_args(argv)
 
-    try:
-        datetime.strptime(args.date, DATE_FORMAT)
-    except ValueError:
+    if not is_valid_date(args.date):
         logger.error(f"Invalid date format: {args.date}. Use YYYY-MM-DD.")
+        return 1
+    if args.top_n < 1:
+        logger.error(f"Invalid --top-n: {args.top_n}. Use 1 or more.")
         return 1
 
     options = Options(
@@ -201,14 +204,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         rag_k=args.rag_k,
         use_llm=not args.no_llm,
         telegram=not args.no_telegram,
-        rag_check=not args.no_rag_check,
     )
 
     logger.info("Top Assets Weekly Report Generator")
     logger.info(f"Date: {args.date}, Top-N: {options.top_n}, RAG-K: {options.rag_k}")
     logger.info(f"LLM: {'enabled if API key present' if options.use_llm else 'disabled'}")
     logger.info(f"Telegram: {'enabled' if options.telegram else 'disabled'}")
-    logger.info(f"RAG check: {'enabled' if options.rag_check else 'disabled'}")
 
     scopes = list(SCOPES) if args.only == "all" else [args.only]
     generated = [
