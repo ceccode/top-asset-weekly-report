@@ -13,8 +13,8 @@ LLM = {"executive_summary": "LLM summary.", "strategic_reflection": "LLM reflect
 
 @pytest.fixture
 def folders(tmp_path):
-    made = Folders(tmp_path / "reports", tmp_path / "snapshots", tmp_path / "rag")
-    for folder in (made.reports, made.snapshots, made.rag):
+    made = Folders(tmp_path / "reports", tmp_path / "snapshots")
+    for folder in (made.reports, made.snapshots):
         folder.mkdir()
     return made
 
@@ -161,7 +161,7 @@ def test_report_without_a_snapshot_is_left_untouched(folders, llm):
     assert read(folders, report) == "original"
 
 
-def test_telegram_text_and_rag_file_are_refreshed(folders, ranked, llm):
+def test_telegram_text_is_refreshed(folders, ranked, llm):
     llm()
     report = add_report(folders, "2025-12-31", ranked, rendered("2025-12-31", ranked, placeholders(ranked)))
 
@@ -169,4 +169,3 @@ def test_telegram_text_and_rag_file_are_refreshed(folders, ranked, llm):
 
     telegram = (folders.snapshots / report.telegram_snapshot_name).read_text(encoding="utf-8")
     assert "LLM summary." in telegram
-    assert "LLM implications." in (folders.rag / "rag_context_global.txt").read_text(encoding="utf-8")

@@ -22,7 +22,6 @@ env/
 # Project outputs (optional - uncomment if you don't want to track reports)
 # data/reports/
 # data/snapshots/
-# data/rag/
 
 # Public output (generated)
 public/

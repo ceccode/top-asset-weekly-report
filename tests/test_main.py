@@ -93,7 +93,7 @@ def test_failed_publish_fails_the_run(run):
 @pytest.fixture
 def workspace(tmp_path, monkeypatch, ranked):
     """Empty data folders, and Yahoo replaced by the `ranked` fixture's assets."""
-    for name in ["REPORTS_DIR", "SNAPSHOTS_DIR", "RAG_DIR"]:
+    for name in ["REPORTS_DIR", "SNAPSHOTS_DIR"]:
         folder = tmp_path / name.lower()
         folder.mkdir()
         monkeypatch.setattr(cli, name, folder)
@@ -107,14 +107,13 @@ TICKERS = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
 OFFLINE = cli.Options(use_llm=False)
 
 
-def test_generate_report_writes_report_snapshots_telegram_and_rag(workspace):
+def test_generate_report_writes_report_snapshots_and_telegram(workspace):
     assert cli.generate_report(REPORT, ["AAA"], OFFLINE) is True
 
     assert "| 1 | AAA |" in (workspace / "reports_dir/2025-12-31.global.md").read_text("utf-8")
     assert (workspace / "snapshots_dir/2025-12-31.global.csv").exists()
     assert (workspace / "snapshots_dir/2025-12-31.global.json").exists()
     assert (workspace / "snapshots_dir/2025-12-31.telegram.global.txt").exists()
-    assert (workspace / "rag_dir/rag_context_global.txt").exists()
 
 
 def test_generate_report_fails_when_yahoo_returns_nothing(workspace, monkeypatch):
@@ -122,16 +121,6 @@ def test_generate_report_fails_when_yahoo_returns_nothing(workspace, monkeypatch
 
     assert cli.generate_report(REPORT, ["AAA"], OFFLINE) is False
     assert list((workspace / "reports_dir").iterdir()) == []
-
-
-def test_rag_file_is_left_alone_without_the_rag_check(workspace):
-    (workspace / "reports_dir/2025-12-24.global.md").write_text(
-        "## Executive Summary\n\nEarlier analysis.\n", encoding="utf-8"
-    )
-
-    cli.generate_report(REPORT, ["AAA"], cli.Options(use_llm=False, rag_check=False))
-
-    assert list((workspace / "rag_dir").iterdir()) == []
 
 
 def test_telegram_file_error_does_not_fail_the_report(workspace, monkeypatch):

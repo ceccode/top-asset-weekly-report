@@ -1,14 +1,6 @@
 from llm import generate_llm_sections
 from metrics import calculate_metrics
-from rag import (
-    check_rag_freshness,
-    ensure_rag_context,
-    extract_rag_context,
-    extract_section,
-    get_latest_report_date,
-    get_recent_reports,
-    truncate_to_max_words,
-)
+from rag import extract_rag_context, extract_section, get_recent_reports
 from render import render_report
 
 
@@ -62,38 +54,6 @@ def test_placeholder_sections_stay_out_of_the_rag_context(tmp_path, ranked):
     (tmp_path / "2025-12-24.global.md").write_text(report, encoding="utf-8")
 
     assert extract_rag_context(tmp_path, "global", "2025-12-31") == ""
-
-
-def test_truncate_to_max_words():
-    assert truncate_to_max_words("a b c", 5) == "a b c"
-    assert truncate_to_max_words("a b c d", 2) == "a b\n\n[...truncated...]"
-
-
-def test_latest_report_date(tmp_path):
-    assert get_latest_report_date(tmp_path, "global") is None
-
-    write_report(tmp_path, "2025-12-24")
-    write_report(tmp_path, "2025-12-31")
-
-    assert get_latest_report_date(tmp_path, "global") == "2025-12-31"
-
-
-def test_rag_is_not_fresh_when_the_file_is_missing(tmp_path):
-    assert check_rag_freshness(tmp_path, tmp_path, "global") == (False, "missing")
-
-
-def test_ensure_rag_context_writes_the_latest_reports(tmp_path):
-    reports = tmp_path / "reports"
-    rag = tmp_path / "rag"
-    reports.mkdir()
-    rag.mkdir()
-    write_report(reports, "2025-12-31", summary="Current news.")
-
-    path = ensure_rag_context(rag, reports, "global")
-
-    assert path == rag / "rag_context_global.txt"
-    assert "## Report 2025-12-31" in path.read_text(encoding="utf-8")
-    assert check_rag_freshness(rag, reports, "global") == (True, "up-to-date")
 
 
 def test_rag_context_holds_the_commentary_without_the_report_footer(tmp_path, ranked, llm_sections):

@@ -20,11 +20,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from config import RAG_DIR, REPORTS_DIR, SNAPSHOTS_DIR, get_openai_api_key
+from config import REPORTS_DIR, SNAPSHOTS_DIR, get_openai_api_key
 from llm import SECTION_HEADINGS, build_input, generate_llm_sections, is_placeholder
 from mdtext import extract_section
 from metrics import calculate_changes, calculate_metrics
-from rag import ensure_rag_context, extract_rag_context
+from rag import extract_rag_context
 from render import FOOTER, render_report, save_report
 from report_id import DATE_FORMAT, SCOPES, ReportId
 from snapshot import load_previous_snapshot, load_snapshot, previous_snapshot_date
@@ -43,7 +43,6 @@ LEGACY_HEADINGS = {
 class Folders:
     reports: Path = REPORTS_DIR
     snapshots: Path = SNAPSHOTS_DIR
-    rag: Path = RAG_DIR
 
 
 def read_commentary(md_text: str) -> Dict[str, str]:
@@ -133,15 +132,12 @@ def regenerate_all(
     today: str,
     rag_k: int = 4,
 ) -> List[ReportId]:
-    """Regenerate the given reports and refresh the RAG files. Returns the incomplete ones."""
+    """Regenerate the given reports. Returns the incomplete ones."""
     incomplete = []
     for i, report in enumerate(reports, 1):
         logger.info(f"[{i}/{len(reports)}] {report.stem}")
         if not regenerate_report(report, folders, api_key, today, rag_k):
             incomplete.append(report)
-
-    for scope in sorted({report.scope for report in reports}):
-        ensure_rag_context(folders.rag, folders.reports, scope, k=rag_k, force=True)
 
     return incomplete
 

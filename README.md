@@ -13,7 +13,7 @@ A CLI tool that generates weekly market reports in Markdown for:
 - Tracks week-over-week changes (entries, exits, movers)
 - Generates clean Markdown reports in English with YAML frontmatter
 - Optional LLM integration for editorial sections
-- File-based RAG for historical context
+- Commentary of previous reports as historical context for the LLM
 - Telegram-friendly TXT summaries
 - Static site publishing for GitHub Pages
 
@@ -64,11 +64,10 @@ python main.py --help
 Options:
   --date YYYY-MM-DD    Report date (default: today UTC)
   --top-n N            Number of top assets (default: 50)
-  --rag-k K            Previous reports for RAG context (default: 4)
+  --rag-k K            Previous reports given to the LLM (default: 4)
   --no-llm             Disable LLM, use placeholder sections
   --only TYPE          Generate only: global, software, or all
   --no-telegram        Disable Telegram TXT generation
-  --no-rag-check       Disable RAG freshness check
 ```
 
 ### Examples
@@ -146,7 +145,7 @@ top-asset-weekly-report/
 ├── snapshot.py          # CSV/JSON snapshots
 ├── render.py            # Markdown generation
 ├── llm.py               # LLM integration
-├── rag.py               # RAG context
+├── rag.py               # LLM context from past reports
 ├── telegram.py          # Telegram summaries
 ├── publisher.py         # GitHub Pages publishing
 ├── report_id.py         # Report date/scope, file names and labels
@@ -158,12 +157,10 @@ top-asset-weekly-report/
 │   │   └── software_tickers.txt
 │   ├── reports/         # Generated Markdown reports
 │   │   └── YYYY-MM-DD.{scope}.md
-│   ├── snapshots/       # CSV/JSON snapshots
-│   │   ├── YYYY-MM-DD.{scope}.csv
-│   │   ├── YYYY-MM-DD.{scope}.json
-│   │   └── YYYY-MM-DD.telegram.{scope}.txt
-│   └── rag/             # RAG context files
-│       └── rag_context_{scope}.txt
+│   └── snapshots/       # CSV/JSON snapshots
+│       ├── YYYY-MM-DD.{scope}.csv
+│       ├── YYYY-MM-DD.{scope}.json
+│       └── YYYY-MM-DD.telegram.{scope}.txt
 ├── public/              # GitHub Pages output (generated)
 ├── .github/
 │   └── workflows/

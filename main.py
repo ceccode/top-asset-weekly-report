@@ -15,7 +15,6 @@ from typing import List, Optional
 from config import (
     REPORTS_DIR,
     SNAPSHOTS_DIR,
-    RAG_DIR,
     get_global_tickers,
     get_software_tickers,
     get_openai_api_key,
@@ -26,7 +25,7 @@ from metrics import (
     calculate_metrics,
     calculate_changes,
 )
-from rag import extract_rag_context, ensure_rag_context
+from rag import extract_rag_context
 from llm import build_input, generate_llm_sections, is_placeholder
 from render import render_report, save_report
 from report_id import DATE_FORMAT, SCOPES, ReportId
@@ -64,7 +63,6 @@ class Options:
     rag_k: int = 4
     use_llm: bool = True
     telegram: bool = True
-    rag_check: bool = True
 
 
 def generate_report(report: ReportId, tickers: List[str], options: Options) -> bool:
@@ -97,7 +95,6 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     save_snapshot_csv(ranked, csv_path)
     save_snapshot_json(ranked, metrics, SNAPSHOTS_DIR / report.json_name)
 
-    # Context for the LLM; the RAG file itself is written once, by ensure_rag_context below
     rag_context = extract_rag_context(REPORTS_DIR, scope, report.date, options.rag_k)
     if rag_context:
         logger.info(f"RAG context extracted ({len(rag_context)} chars)")
@@ -118,19 +115,13 @@ def generate_report(report: ReportId, tickers: List[str], options: Options) -> b
     report_path = REPORTS_DIR / report.markdown_name
     save_report(report_content, report_path)
 
-    # Telegram text and RAG refresh are extras: failing to write them does not fail the report
+    # The Telegram text is an extra: failing to write it does not fail the report
     if options.telegram:
         telegram_txt = generate_telegram_txt(report.date, scope, report_content, csv_path)
         try:
             save_telegram_txt(telegram_txt, SNAPSHOTS_DIR / report.telegram_snapshot_name)
         except OSError as e:
             logger.warning(f"Failed to save Telegram TXT: {e}")
-
-    if options.rag_check:
-        try:
-            ensure_rag_context(RAG_DIR, REPORTS_DIR, scope, k=options.rag_k)
-        except OSError as e:
-            logger.warning(f"Failed to update RAG context: {e}")
 
     logger.info(f"✓ {scope} report complete: {report_path}")
     return True
@@ -176,11 +167,6 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="Disable Telegram TXT generation",
     )
     parser.add_argument(
-        "--no-rag-check",
-        action="store_true",
-        help="Disable RAG freshness check and regeneration",
-    )
-    parser.add_argument(
         "--publish",
         action="store_true",
         help="Build public/ folder for GitHub Pages after generating reports",
@@ -217,14 +203,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         rag_k=args.rag_k,
         use_llm=not args.no_llm,
         telegram=not args.no_telegram,
-        rag_check=not args.no_rag_check,
     )
 
     logger.info("Top Assets Weekly Report Generator")
     logger.info(f"Date: {args.date}, Top-N: {options.top_n}, RAG-K: {options.rag_k}")
     logger.info(f"LLM: {'enabled if API key present' if options.use_llm else 'disabled'}")
     logger.info(f"Telegram: {'enabled' if options.telegram else 'disabled'}")
-    logger.info(f"RAG check: {'enabled' if options.rag_check else 'disabled'}")
 
     scopes = list(SCOPES) if args.only == "all" else [args.only]
     generated = [

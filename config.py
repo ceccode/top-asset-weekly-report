@@ -15,10 +15,9 @@ DATA_DIR = PROJECT_ROOT / "data"
 CONFIG_DIR = DATA_DIR / "config"
 REPORTS_DIR = DATA_DIR / "reports"
 SNAPSHOTS_DIR = DATA_DIR / "snapshots"
-RAG_DIR = DATA_DIR / "rag"
 
 # Ensure output directories exist
-for d in [REPORTS_DIR, SNAPSHOTS_DIR, RAG_DIR]:
+for d in [REPORTS_DIR, SNAPSHOTS_DIR]:
     d.mkdir(exist_ok=True)
 
 # Default tickers if no config file exists
