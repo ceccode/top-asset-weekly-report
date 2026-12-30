@@ -28,7 +28,7 @@ from metrics import (
 from rag import extract_rag_context
 from llm import build_input, generate_llm_sections, is_placeholder
 from render import render_report, save_report
-from report_id import DATE_FORMAT, SCOPES, ReportId
+from report_id import DATE_FORMAT, SCOPES, ReportId, is_valid_date
 from snapshot import (
     load_previous_snapshot,
     previous_snapshot_date,
@@ -192,10 +192,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     """Run the CLI. Returns the exit code: 0 only when every requested report was generated."""
     args = parse_args(argv)
 
-    try:
-        datetime.strptime(args.date, DATE_FORMAT)
-    except ValueError:
+    if not is_valid_date(args.date):
         logger.error(f"Invalid date format: {args.date}. Use YYYY-MM-DD.")
+        return 1
+    if args.top_n < 1:
+        logger.error(f"Invalid --top-n: {args.top_n}. Use 1 or more.")
         return 1
 
     options = Options(

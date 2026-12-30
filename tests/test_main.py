@@ -57,10 +57,11 @@ def test_flags_become_options(run):
     assert options == cli.Options(top_n=10, use_llm=False)
 
 
-def test_invalid_date_is_rejected(run):
+@pytest.mark.parametrize("args", [["--date", "31/12/2025"], ["--date", "2026-1-5"], ["--top-n", "0"], ["--top-n", "-5"]])
+def test_invalid_arguments_are_rejected(run, args):
     calls = run()
 
-    assert cli.main(["--date", "31/12/2025"]) == 1
+    assert cli.main(args) == 1
     assert calls["generated"] == []
 
 

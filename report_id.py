@@ -11,6 +11,14 @@ DATE_FORMAT = "%Y-%m-%d"
 _LABELS = {"global": "Global Assets", "software": "Software Companies"}
 
 
+def is_valid_date(text: str) -> bool:
+    """True for a real date written exactly as YYYY-MM-DD, zeros included: file names sort by it."""
+    try:
+        return datetime.strptime(text, DATE_FORMAT).strftime(DATE_FORMAT) == text
+    except ValueError:
+        return False
+
+
 @dataclass(frozen=True)
 class ReportId:
     date: str
@@ -22,9 +30,7 @@ class ReportId:
         parts = path.name.split(".")
         if len(parts) < 3:
             return None
-        try:
-            datetime.strptime(parts[0], DATE_FORMAT)
-        except ValueError:
+        if not is_valid_date(parts[0]):
             return None
         return cls(parts[0], parts[1])
 
